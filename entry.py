@@ -11,10 +11,35 @@ from scipy.spatial.distance import cdist
 from scipy.sparse.csgraph import shortest_path
 
 DET_TARGET = 1.36
-COVER_TARGET = 0.89
+COVER_TARGET = 0.80
+MID_COVER_TARGET = 0.86
+HIGH_COVER_TARGET = 0.90
+MID_DENSITY = 3000.0
+HIGH_DENSITY = 10000.0
 SPLIT_STEP = 1.5
 MAX_EDGE = 3.0
 SAMPLE = 0.25
+
+
+def coverage_target(people):
+    """Pick a coverage target from population-weighted median 1 km cell density.
+
+    Sparse cities need less coverage to beat their real railway; very dense
+    compact cities (where a real network can cover almost everyone) need more.
+    """
+    W = np.asarray(people, float)[:, 2]
+    total = float(W.sum())
+    if total <= 0:
+        return COVER_TARGET
+    order = np.argsort(W, kind='stable')
+    ws = W[order]
+    cw = np.cumsum(ws) / total
+    med = float(np.interp(0.5, cw, ws))
+    if med >= HIGH_DENSITY:
+        return HIGH_COVER_TARGET
+    if med >= MID_DENSITY:
+        return MID_COVER_TARGET
+    return COVER_TARGET
 
 
 def backbone(P, target=DET_TARGET):
@@ -259,9 +284,10 @@ def main(in_path, out_path):
     city = json.load(open(in_path))
     people = np.asarray(city['people'], float)
     peaks = np.asarray(city['peaks'], float)
+    target = coverage_target(city['people'])
     E, _ = backbone(peaks, DET_TARGET)
-    allnodes, links, base_n, base_nodes = grow_coverage(city['people'], peaks.tolist(), [[int(a), int(b)] for a, b in E], COVER_TARGET)
-    links = prune_coverage(city['people'], allnodes, links, base_nodes, COVER_TARGET)
+    allnodes, links, base_n, base_nodes = grow_coverage(city['people'], peaks.tolist(), [[int(a), int(b)] for a, b in E], target)
+    links = prune_coverage(city['people'], allnodes, links, base_nodes, target)
     net = {'nodes': [[float(p[0]), float(p[1])] for p in allnodes],
            'links': [[int(a), int(b)] for a, b in links],
            'peaks': list(range(len(peaks)))}

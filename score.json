@@ -1,17 +1,17 @@
 {
- "score": 94.4,
+ "score": 82.9,
  "beaten": 5,
  "cities": [
   {
    "city": "berlin",
    "name": "Berlin",
-   "score": 67.6,
+   "score": 50.5,
    "beaten": true,
    "why": "",
    "rows": {
     "grown": {
-     "length_km": 623.3,
-     "people_near": 0.8901,
+     "length_km": 465.8,
+     "people_near": 0.8004,
      "mean_detour": 1.3527,
      "cut_off_share": 0.0
     },
@@ -32,13 +32,13 @@
   {
    "city": "madrid",
    "name": "Madrid",
-   "score": 83.4,
+   "score": 76.7,
    "beaten": true,
    "why": "",
    "rows": {
     "grown": {
-     "length_km": 592.4,
-     "people_near": 0.8902,
+     "length_km": 544.8,
+     "people_near": 0.8605,
      "mean_detour": 1.3429,
      "cut_off_share": 0.0
     },
@@ -59,13 +59,13 @@
   {
    "city": "seoul",
    "name": "Seoul",
-   "score": 79.7,
+   "score": 82.6,
    "beaten": true,
    "why": "",
    "rows": {
     "grown": {
-     "length_km": 877.0,
-     "people_near": 0.8905,
+     "length_km": 909.2,
+     "people_near": 0.9003,
      "mean_detour": 1.3592,
      "cut_off_share": 0.0
     },
@@ -86,13 +86,13 @@
   {
    "city": "vienna",
    "name": "Vienna",
-   "score": 91.3,
+   "score": 82.1,
    "beaten": true,
    "why": "",
    "rows": {
     "grown": {
-     "length_km": 555.6,
-     "people_near": 0.8901,
+     "length_km": 499.7,
+     "people_near": 0.8603,
      "mean_detour": 1.3539,
      "cut_off_share": 0.0
     },
@@ -113,13 +113,13 @@
   {
    "city": "warsaw",
    "name": "Warsaw",
-   "score": 150.0,
+   "score": 122.7,
    "beaten": true,
    "why": "",
    "rows": {
     "grown": {
-     "length_km": 698.2,
-     "people_near": 0.8901,
+     "length_km": 516.9,
+     "people_near": 0.8002,
      "mean_detour": 1.2998,
      "cut_off_share": 0.0
     },
